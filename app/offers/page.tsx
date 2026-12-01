@@ -6,14 +6,14 @@ import { PACKAGES } from '@/lib/pricing';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Available Offers — Winter Offer & Victory Month | Metro Flex Gym Agrabad',
+  title: 'Available Offers — Victory Month & Winter Offer | Metro Flex Gym Agrabad',
   description:
-    'Two offers at Metro Flex Gym: Winter Offer and Victory Month Special Offer. 1 month from ৳3,500. 15% VAT applies. Ends 31 Dec 2026.',
+    'Two offers at Metro Flex Gym: Victory Month Special Offer and Winter Offer. 1 month from ৳3,500. 15% VAT applies. Ends 31 Dec 2026.',
   alternates: { canonical: 'https://metroflexgym.com.bd/offers' },
   openGraph: {
-    title: 'Available Offers — Winter Offer & Victory Month | Metro Flex Gym Agrabad',
+    title: 'Available Offers — Victory Month & Winter Offer | Metro Flex Gym Agrabad',
     description:
-      'Two offers at Metro Flex Gym: Winter Offer and Victory Month Special Offer. 1 month from ৳3,500. 15% VAT applies. Ends 31 Dec 2026.',
+      'Two offers at Metro Flex Gym: Victory Month Special Offer and Winter Offer. 1 month from ৳3,500. 15% VAT applies. Ends 31 Dec 2026.',
     type: 'website',
     url: 'https://metroflexgym.com.bd/offers',
     siteName: 'Metro Flex Gym',
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Available Offers — Winter Offer & Victory Month | Metro Flex Gym Agrabad',
+    title: 'Available Offers — Victory Month & Winter Offer | Metro Flex Gym Agrabad',
     description:
-      'Two offers at Metro Flex Gym: Winter Offer and Victory Month Special Offer. 1 month from ৳3,500. 15% VAT applies. Ends 31 Dec 2026.',
+      'Two offers at Metro Flex Gym: Victory Month Special Offer and Winter Offer. 1 month from ৳3,500. 15% VAT applies. Ends 31 Dec 2026.',
     images: ['https://metroflexgym.com.bd/images/offers-victory-special.webp'],
   },
 };
@@ -122,10 +122,117 @@ export default function Offers() {
             <span className="text-gold-gradient">offers.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-muted">
-            Two offers running right now — the Winter Offer and the Victory
-            Month Special Offer. Both end 31 December 2026. 15% VAT applies.
+            Two offers running right now — the Victory
+            Month Special Offer and the Winter Offer. Both end 31 December 2026. 15% VAT applies.
           </p>
         </Reveal>
+      </section>
+
+      {/* Victory Month posters */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8">
+        <div className="grid gap-8 md:grid-cols-2">
+          <Reveal>
+            <figure className="overflow-hidden">
+              <Image
+                src="/images/offers-victory-special.webp"
+                alt="Metro Flex Gym Victory Month Special Offer poster — regular membership and special package prices"
+                width={1200}
+                height={800}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full object-cover"
+              />
+              <figcaption className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">
+                The Victory Month Special Offer poster, as printed by the gym
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <figure className="overflow-hidden">
+              <Image
+                src="/images/offers-victory-signature.webp"
+                alt="Metro Flex Gym Special Signature Package Membership poster — long-term package prices"
+                width={1200}
+                height={800}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full object-cover"
+              />
+              <figcaption className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">
+                The Special Signature Package poster, as printed by the gym
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Offer 1 — Victory Month Special Offer */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8">
+        <SectionHeading index="01" label="Victory Month Special Offer" title={<>Regular &amp; package<br />memberships.</>} />
+        <Reveal>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Regular Membership */}
+            <article className="border border-white/10 bg-surface p-7">
+              <h3 className="font-display text-xl font-black uppercase">Regular Membership</h3>
+              <div className="mt-6 space-y-5">
+                <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-5">
+                  <span className="text-sm text-muted">Admission fee</span>
+                  <span className="text-right">
+                    <span className="font-display text-2xl font-black text-gold">৳2,000</span>{' '}
+                    <span className="text-sm text-muted line-through">৳3,000</span>
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-5">
+                  <span className="text-sm text-muted">Monthly fee</span>
+                  <span className="text-right">
+                    <span className="font-display text-2xl font-black text-gold">৳3,000</span>{' '}
+                    <span className="text-sm text-muted line-through">৳4,000</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+            {/* Special Package Membership */}
+            <article className="border border-white/10 bg-surface p-7">
+              <h3 className="font-display text-xl font-black uppercase">Special Package Membership</h3>
+              <p className="mt-2 text-sm font-semibold text-gold">No admission fee required!</p>
+              <div className="mt-5 space-y-4">
+                {SPECIAL_PACKAGES.map((p) => (
+                  <div key={p.duration} className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
+                    <span className="font-display text-base font-black uppercase">{p.duration}</span>
+                    <span className="text-right">
+                      <span className="font-display text-lg font-black text-gold">{p.offer}</span>{' '}
+                      <span className="text-sm text-muted line-through">{p.regular}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-8 text-sm text-muted">
+            The crossed-out price is the regular price. No steam bath is
+            included in these prices — a steam bath costs ৳400 each. 15% VAT
+            applies. The offer ends 31 December 2026. To join at the offer
+            price, message the gym on WhatsApp.
+          </p>
+        </Reveal>
+      </section>
+
+      {/* Offer 2 — Special Signature Package Membership */}
+      <section className="border-t border-white/10 bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
+          <SectionHeading index="02" label="Special Signature Package" title={<>Long-term<br />memberships.</>} />
+          <Reveal>
+            <OfferTable rows={SIGNATURE_PACKAGES} />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-8 text-sm text-muted">
+              The crossed-out price is the regular price. No steam bath is
+              included in these prices — a steam bath costs ৳400 each. 15% VAT
+              applies. The offer ends 31 December 2026. To join at the offer
+              price, message the gym on WhatsApp.
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* Offer poster */}
@@ -150,7 +257,7 @@ export default function Offers() {
 
       {/* Discount table */}
       <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8">
-        <SectionHeading index="01" label="Winter Offer" title={<>Every package,<br />on offer.</>} />
+        <SectionHeading index="03" label="Winter Offer" title={<>Every package,<br />on offer.</>} />
         <Reveal>
           <div className="hidden border border-white/10 md:block">
             <table className="w-full min-w-[640px] text-left text-sm">
@@ -219,113 +326,6 @@ export default function Offers() {
             To join at the offer price, message the gym on WhatsApp.
           </p>
         </Reveal>
-      </section>
-
-      {/* Victory Month posters */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8">
-        <div className="grid gap-8 md:grid-cols-2">
-          <Reveal>
-            <figure className="overflow-hidden">
-              <Image
-                src="/images/offers-victory-special.webp"
-                alt="Metro Flex Gym Victory Month Special Offer poster — regular membership and special package prices"
-                width={1200}
-                height={800}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="w-full object-cover"
-              />
-              <figcaption className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">
-                The Victory Month Special Offer poster, as printed by the gym
-              </figcaption>
-            </figure>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <figure className="overflow-hidden">
-              <Image
-                src="/images/offers-victory-signature.webp"
-                alt="Metro Flex Gym Special Signature Package Membership poster — long-term package prices"
-                width={1200}
-                height={800}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="w-full object-cover"
-              />
-              <figcaption className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">
-                The Special Signature Package poster, as printed by the gym
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Offer 2 — Victory Month Special Offer */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8">
-        <SectionHeading index="02" label="Victory Month Special Offer" title={<>Regular &amp; package<br />memberships.</>} />
-        <Reveal>
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* Regular Membership */}
-            <article className="border border-white/10 bg-surface p-7">
-              <h3 className="font-display text-xl font-black uppercase">Regular Membership</h3>
-              <div className="mt-6 space-y-5">
-                <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-5">
-                  <span className="text-sm text-muted">Admission fee</span>
-                  <span className="text-right">
-                    <span className="font-display text-2xl font-black text-gold">৳2,000</span>{' '}
-                    <span className="text-sm text-muted line-through">৳3,000</span>
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-5">
-                  <span className="text-sm text-muted">Monthly fee</span>
-                  <span className="text-right">
-                    <span className="font-display text-2xl font-black text-gold">৳3,000</span>{' '}
-                    <span className="text-sm text-muted line-through">৳4,000</span>
-                  </span>
-                </div>
-              </div>
-            </article>
-            {/* Special Package Membership */}
-            <article className="border border-white/10 bg-surface p-7">
-              <h3 className="font-display text-xl font-black uppercase">Special Package Membership</h3>
-              <p className="mt-2 text-sm font-semibold text-gold">No admission fee required!</p>
-              <div className="mt-5 space-y-4">
-                {SPECIAL_PACKAGES.map((p) => (
-                  <div key={p.duration} className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
-                    <span className="font-display text-base font-black uppercase">{p.duration}</span>
-                    <span className="text-right">
-                      <span className="font-display text-lg font-black text-gold">{p.offer}</span>{' '}
-                      <span className="text-sm text-muted line-through">{p.regular}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-8 text-sm text-muted">
-            The crossed-out price is the regular price. No steam bath is
-            included in these prices — a steam bath costs ৳400 each. 15% VAT
-            applies. The offer ends 31 December 2026. To join at the offer
-            price, message the gym on WhatsApp.
-          </p>
-        </Reveal>
-      </section>
-
-      {/* Offer 3 — Special Signature Package Membership */}
-      <section className="border-t border-white/10 bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
-          <SectionHeading index="03" label="Special Signature Package" title={<>Long-term<br />memberships.</>} />
-          <Reveal>
-            <OfferTable rows={SIGNATURE_PACKAGES} />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 text-sm text-muted">
-              The crossed-out price is the regular price. No steam bath is
-              included in these prices — a steam bath costs ৳400 each. 15% VAT
-              applies. The offer ends 31 December 2026. To join at the offer
-              price, message the gym on WhatsApp.
-            </p>
-          </Reveal>
-        </div>
       </section>
 
       {/* ------------------------------------------------ CTA */}
