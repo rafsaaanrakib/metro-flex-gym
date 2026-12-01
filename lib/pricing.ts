@@ -13,7 +13,15 @@
 /* CONFIRMED 2026-11-20 — 5-year steam count is 188: the Winter Offer
  * poster Rakib re-sent shows (188 STEAM BATH) for Gold 5yr. The old
  * rate card's 180 is superseded. Winter Offer ends 31 December 2026
- * (Rakib, 2026-11-20). */
+ * (Rakib, 2026-11-20).
+ *
+ * SUPERSEDED ON /offers 2026-12-01 — the gym replaced the Winter Offer
+ * with the Victory Month Special Offer (two posters, 2026-12-01): deeper
+ * discounts, no steam included (৳400 per steam). The withoutOffer /
+ * withSteamOffer values below are the Winter Offer record; /offers no
+ * longer reads them. Regular prices below are unchanged and still shown
+ * on the membership pages. One discrepancy: the Signature poster prints
+ * a 2-year regular of ৳70,000 vs ৳75,000 here — unresolved. */
 /* ------------------------------------------------------------------ */
 
 export type GymPackage = {
