@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://metroflexgym.com.bd/offers',
     siteName: 'Metro Flex Gym',
-    images: [{ url: 'https://metroflexgym.com.bd/images/offers-victory-special.webp', width: 1200, height: 800, alt: 'Metro Flex Gym Victory Month Special Offer poster' }],
+    images: [{ url: 'https://metroflexgym.com.bd/images/offers-victory-special.webp', width: 1080, height: 1350, alt: 'Metro Flex Gym Victory Month Special Offer poster' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -128,17 +128,17 @@ export default function Offers() {
         </Reveal>
       </section>
 
-      {/* Victory Month posters */}
+      {/* Victory Month posters — stacked: the new Special poster is portrait (1080x1350), the Signature poster landscape, so side-by-side would sit lopsided. */}
       <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8">
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="mx-auto grid max-w-2xl gap-10">
           <Reveal>
             <figure className="overflow-hidden">
               <Image
                 src="/images/offers-victory-special.webp"
                 alt="Metro Flex Gym Victory Month Special Offer poster — regular membership and special package prices"
-                width={1200}
-                height={800}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                width={1080}
+                height={1350}
+                sizes="(max-width: 768px) 100vw, 672px"
                 className="w-full object-cover"
               />
               <figcaption className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">
@@ -153,7 +153,7 @@ export default function Offers() {
                 alt="Metro Flex Gym Special Signature Package Membership poster — long-term package prices"
                 width={1200}
                 height={800}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 672px"
                 className="w-full object-cover"
               />
               <figcaption className="mt-3 text-xs uppercase tracking-[0.25em] text-muted">
